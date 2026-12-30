@@ -1,0 +1,10 @@
+import Link from "next/link";
+import { ArrowLeft, Brain, Heart, Sparkles } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+export const metadata = { title: "About Mindstack — Your Mind, Organized." };
+
+export default function AboutPage() {
+  return <><Navbar /><main className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24"><Link href="/" className="inline-flex items-center gap-2 text-xs font-medium text-slate-500 hover:text-brand"><ArrowLeft size={14} /> Home</Link><span className="mt-12 block text-[10px] font-bold uppercase tracking-[.16em] text-brand">A calmer kind of productivity</span><h1 className="mt-4 max-w-3xl text-5xl font-semibold leading-[1.05] tracking-[-.06em] text-ink sm:text-6xl">Make room for the things you want to <span className="text-brand">remember.</span></h1><p className="mt-6 max-w-2xl text-base leading-8 text-slate-500">Mindstack is a personal memory assistant concept built around a simple idea: if you don’t want to forget it, give it a place to live. Keep your ideas, useful details, links, and plans together, then find them when you need them.</p><div className="mt-12 grid gap-4 sm:grid-cols-3">{[[Brain,"A second brain","A thoughtful home for all those small details and ideas."],[Sparkles,"A little help","A simple way to search and reconnect with what you saved."],[Heart,"Made for real life","Useful for your work, learning, plans, and everyday thoughts."]].map(([Icon,title,copy])=><article key={title} className="rounded-2xl border border-slate-200 bg-white p-5"><span className="grid h-10 w-10 place-items-center rounded-xl bg-violet-50 text-brand"><Icon size={18}/></span><h2 className="mt-4 text-sm font-semibold text-ink">{title}</h2><p className="mt-2 text-xs leading-5 text-slate-500">{copy}</p></article>)}</div><p className="mt-10 rounded-2xl bg-slate-100 p-5 text-xs leading-6 text-slate-600">This project is a frontend preview. Sign in, storage, reminders, and AI responses use local demonstration UI and aren’t connected to backend services.</p></main><Footer /></>;
+}
